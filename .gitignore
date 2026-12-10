@@ -1,0 +1,9 @@
+# Artefactos de compilación
+work*/
+out/
+*.iso
+*.erofs
+*.sfs
+*.sqfs
+*.log
+*.txt
