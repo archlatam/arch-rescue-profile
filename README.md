@@ -1,10 +1,10 @@
 # arch-rescue-profile
 
-Perfil mínimo de [archiso](https://github.com/archlinux/archiso) para generar una ISO **live CLI de rescate**: sin escritorio y sin paquetes de Garuda.
+Perfil mínimo de [archiso](https://github.com/archlinux/archiso) para generar una ISO **live CLI de rescate**: sin escritorio y basado únicamente en paquetes oficiales de Arch.
 
 ## Características
 
-- Kernel `linux` de Arch (no `linux-garuda`).
+- Kernel `linux` oficial de Arch.
 - initramfs generado con **dracut** usando el módulo `dmsquash-live`; no se usa `mkinitcpio` ni `mkinitcpio-archiso`.
 - La imagen `airootfs.erofs` se monta como base y se crea un overlay `rw` sobre `/`.
 - Arranque **BIOS Legacy** (syslinux) y **UEFI** (GRUB), ambos configurados en `profiledef.sh`.
