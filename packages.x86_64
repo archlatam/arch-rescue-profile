@@ -1,10 +1,14 @@
 base
 linux
+linux-firmware
+intel-ucode
+amd-ucode
 dracut
 device-mapper
 syslinux
 grub
 zsh
+git
 grml-zsh-config
 reflector
 xdg-utils
@@ -25,6 +29,7 @@ fsarchiver
 gptfdisk
 gsmartcontrol
 iproute2
+iptables
 iputils
 lvm2
 mdadm
@@ -38,3 +43,14 @@ smartmontools
 testdisk
 wget
 xfsprogs
+
+# KDE PLASMA (sin personalización de usuario)
+plasma-desktop
+xorg-server
+xorg-xinit
+konsole
+dolphin
+pipewire
+wireplumber
+udisks2
+firefox

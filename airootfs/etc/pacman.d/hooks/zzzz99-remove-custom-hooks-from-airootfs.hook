@@ -1,0 +1,18 @@
+# remove from airootfs!
+# Remove ISO-build-only pacman hooks from the final image, so that they are
+# not executed when pacstrap is run from the live environment (FS#49347).
+
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Removing custom pacman hooks from airootfs...
+When = PostTransaction
+Depends = sh
+Depends = coreutils
+Depends = grep
+Exec = /bin/sh -c "rm -- $(grep -Frl 'remove from airootfs' /etc/pacman.d/hooks/)"

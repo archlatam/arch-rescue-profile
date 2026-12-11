@@ -1,16 +1,21 @@
 # arch-rescue-profile
 
-Perfil mínimo de [archiso](https://github.com/archlinux/archiso) para generar una ISO **live CLI de rescate**: sin escritorio y basado únicamente en paquetes oficiales de Arch.
+Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO **live de rescate con KDE Plasma**, basado únicamente en paquetes oficiales de Arch, y conserva las herramientas CLI de rescate.
 
 ## Características
 
-- Kernel `linux` oficial de Arch.
+- Kernel `linux` oficial de Arch; `linux-firmware`, `intel-ucode` y `amd-ucode` incluidos explícitamente (`base` no los trae como dependencia). dracut prepone el microcode al initramfs, así que no hacen falta líneas `initrd` adicionales en los menús.
 - initramfs generado con **dracut** usando el módulo `dmsquash-live`; no se usa `mkinitcpio` ni `mkinitcpio-archiso`.
 - La imagen `airootfs.erofs` se monta como base y se crea un overlay `rw` sobre `/`.
 - Arranque **BIOS Legacy** (syslinux) y **UEFI** (GRUB), ambos configurados en `profiledef.sh`.
+- El arranque ISO-desde-archivo (loopback) no está soportado con dracut: `grub/loopback.cfg.disabled` se conserva solo como referencia y no se copia a la ISO.
 - Usuario `root` sin contraseña y herramientas de rescate (clonezilla, testdisk, ddrescue, etc.).
+- Usuario `liveuser` (sin contraseña, grupo `wheel` con `sudo` sin contraseña) con autologin en `tty1`; el hook que lo crea se elimina del resultado.
+- KDE Plasma se inicia automáticamente en Wayland desde `~/.bash_profile` del `liveuser`, sin SDDM y sin copiar la personalización de EndeavourOS. Hay un `~/.xinitrc` mínimo para `startx` como alternativa X11.
 - Archivos `airootfs/root/` y `airootfs/usr/local/` tomados del perfil `releng` de archiso.
 - Etiqueta de volumen: `ARCH_RESCUE`.
+- Branding `Core Linux`: el hook `10-coreos-branding.hook` cambia `NAME`/`PRETTY_NAME` en `os-release` antes de que dracut genere el initramfs, y escribe `/etc/issue` con `Welcome to Core Linux`. Así el arranque muestra `Core Linux dracut-… (Initramfs)` en vez de `Arch Linux`.
+- Con Plasma se recomiendan 2–4 GiB de RAM (el overlay de dracut vive en tmpfs).
 
 ## Parámetros de arranque
 
@@ -37,17 +42,17 @@ cd arch-rescue-profile
 sudo mkarchiso -v -w ./work -o ./out .
 ```
 
-La ISO queda en `out/arch-rescue-<fecha>-x86_64.iso`. No reutilices un directorio `work/` de otra versión: los marcadores `_run_once` impiden regenerar la imagen.
+La ISO queda en `out/coreos-1.0-x86_64.iso` (`iso_name="coreos"`, `iso_version="1.0"` en `profiledef.sh`). No reutilices un directorio `work/` de otra versión: los marcadores `_run_once` impiden regenerar la imagen.
 
 ## Probar la ISO
 
 ```sh
 sudo pacman -S qemu edk2-ovmf          # si falta
-run_archiso -i out/arch-rescue-*.iso   # UEFI (por defecto)
-run_archiso -b -i out/arch-rescue-*.iso # BIOS Legacy
+run_archiso -i out/coreos-*.iso   # UEFI (por defecto)
+run_archiso -b -i out/coreos-*.iso # BIOS Legacy
 ```
 
-Dentro del live, entra como `root` (contraseña vacía). Para comprobar el montaje:
+Dentro del live se entra automáticamente como `liveuser` en `tty1` (sin contraseña); `root` sigue disponible con contraseña vacía o vía `sudo`. Para comprobar el montaje:
 
 ```sh
 cat /proc/cmdline
@@ -59,7 +64,7 @@ findmnt /
 ## Grabar en USB
 
 ```sh
-sudo dd if=out/arch-rescue-*.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=out/coreos-*.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 Sustituye `/dev/sdX` por tu dispositivo ( comprueba con `lsblk` ).

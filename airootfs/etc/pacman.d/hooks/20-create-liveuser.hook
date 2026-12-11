@@ -1,0 +1,14 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = base
+
+[Action]
+Description = Creating liveuser for the live session...
+When = PostTransaction
+Depends = bash
+Depends = coreutils
+Depends = shadow
+Exec = /usr/bin/bash /root/create-liveuser.sh
