@@ -16,3 +16,6 @@ airootfs/etc/skel/.local/state/plasmashellstaterc
 
 # Residuo de red del build (lo gestiona NetworkManager/systemd-resolved)
 airootfs/etc/resolv.conf
+
+# Registro local de la sesión (no subir)
+historial-sesion.txt

@@ -11,7 +11,7 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 - El arranque ISO-desde-archivo (loopback) no está soportado con dracut: `grub/loopback.cfg.disabled` se conserva solo como referencia y no se copia a la ISO.
 - Usuario `root` sin contraseña y herramientas de rescate (clonezilla, testdisk, ddrescue, etc.).
 - Red gestionada por **NetworkManager** (con `plasma-nm` y DHCP automático); se deshabilitó `systemd-networkd` para evitar conflictos.
-- Audio con **PipeWire + WirePlumber + pipewire-pulse**, firmware `sof-firmware`/`alsa-firmware` y applet `plasma-pa`.
+- Audio con **PipeWire + WirePlumber + pipewire-pulse**, firmware `sof-firmware`/`alsa-firmware` y applet `plasma-pa`. Los servicios de usuario `pipewire.service`, `pipewire-pulse.service` y `wireplumber.service` se habilitan en `default.target` del usuario live.
 - Bluetooth con `bluez`/`bluez-utils` y `bluedevil`.
 - Usuario `liveuser` (sin contraseña, grupo `wheel` con `sudo` sin contraseña) con autologin en `tty1`; el hook que lo crea se elimina del resultado.
 - KDE Plasma se inicia automáticamente en Wayland desde `~/.bash_profile` del `liveuser`, sin SDDM y sin copiar la personalización de EndeavourOS. Hay un `~/.xinitrc` mínimo para `startx` como alternativa X11.
