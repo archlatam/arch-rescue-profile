@@ -2,7 +2,7 @@ archlinux-keyring
 base
 base-devel
 linux
-#linux-firmware
+linux-firmware
 intel-ucode
 amd-ucode
 dracut
