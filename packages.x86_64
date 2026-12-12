@@ -160,3 +160,5 @@ spice-vdagent
 qemu-guest-agent
 xf86-input-vmmouse
 hyperv
+
+calamares-dev-v2
