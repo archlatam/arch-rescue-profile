@@ -9,4 +9,7 @@ systemctl enable bluetooth
 #systemctl enable load-nouveau
 #systemctl enable pacman-sync
 
+#pacman-key --init
+#pacman-key --populate archlinux
+
 xdg-user-dirs-update || true
