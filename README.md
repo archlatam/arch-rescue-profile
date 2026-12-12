@@ -6,7 +6,7 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 
 - Kernel `linux` oficial de Arch; `linux-firmware`, `intel-ucode` y `amd-ucode` incluidos explícitamente (`base` no los trae como dependencia). dracut prepone el microcode al initramfs, así que no hacen falta líneas `initrd` adicionales en los menús.
 - initramfs generado con **dracut** usando el módulo `dmsquash-live`; no se usa `mkinitcpio` ni `mkinitcpio-archiso`.
-- La imagen `airootfs.erofs` se monta como base y se crea un overlay `rw` sobre `/`.
+- La imagen `airootfs.sfs` (squashfs/xz, igual que EndeavourOS) se monta como base y se crea un overlay `rw` sobre `/`.
 - Arranque **BIOS Legacy** (syslinux) y **UEFI** (GRUB), ambos configurados en `profiledef.sh`. El menú BIOS usa `vesamenu.c32` con `syslinux/splash.png` de Core Linux (estilo perfil `releng`); el menú GRUB también muestra `Core Linux`.
 - El arranque ISO-desde-archivo (loopback) no está soportado con dracut: `grub/loopback.cfg.disabled` se conserva solo como referencia y no se copia a la ISO.
 - Usuario `root` sin contraseña y herramientas de rescate (clonezilla, testdisk, ddrescue, etc.).
@@ -18,6 +18,7 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 - Archivos `airootfs/root/` y `airootfs/usr/local/` tomados del perfil `releng` de archiso.
 - Etiqueta de volumen: `ARCH_RESCUE`.
 - Branding `Core Linux`: el hook `10-coreos-branding.hook` cambia `NAME`/`PRETTY_NAME` en `os-release` antes de que dracut genere el initramfs, y escribe `/etc/issue` con `Welcome to Core Linux`. Así el arranque muestra `Core Linux dracut-… (Initramfs)` en vez de `Arch Linux`.
+- Instalador **Calamares** (`calamares-dev-v2`) incluido como paquete preconstruido en `airootfs/root/packages/` e instalado por hook; la configuración se basa en `helix-calamares-config` (`unpackfs` desde erofs, `shellprocess@copy_kernel` y `dracut`).
 - Con Plasma se recomiendan 2–4 GiB de RAM (el overlay de dracut vive en tmpfs).
 
 ## Parámetros de arranque
@@ -25,12 +26,12 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 Los archivos de arranque pasan:
 
 ```
-root=live:LABEL=ARCH_RESCUE rd.live.dir=arch/x86_64 rd.live.squashimg=airootfs.erofs
+root=live:LABEL=ARCH_RESCUE rd.live.dir=arch/x86_64 rd.live.squashimg=airootfs.sfs
 ```
 
 - `root=live:LABEL=...`: dracut localiza el medio por etiqueta.
 - `rd.live.dir`: directorio de la imagen dentro del ISO (`install_dir` + arquitectura).
-- `rd.live.squashimg`: nombre del archivo EROFS generado por `mkarchiso`.
+- `rd.live.squashimg`: nombre del archivo squashfs generado por `mkarchiso`.
 
 Los servicios copiados de `releng` (`choose-mirror`, `livecd-talk`, `livecd-alsa-unmuter`) solo se activan si se pasan `mirror=`, `accessibility=on`, etc. en la línea del kernel.
 

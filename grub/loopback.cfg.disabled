@@ -38,7 +38,7 @@ timeout_style=menu
 
 menuentry "Core Linux (%ARCH%, ${archiso_platform})" --class arch --class gnu-linux --class gnu --class os --id core-linux {
     set gfxpayload=keep
-    linux /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux root=live:LABEL=ARCH_RESCUE rd.live.dir=%INSTALL_DIR%/%ARCH% rd.live.squashimg=airootfs.erofs
+    linux /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux root=live:LABEL=ARCH_RESCUE rd.live.dir=%INSTALL_DIR%/%ARCH% rd.live.squashimg=airootfs.sfs
     initrd /%INSTALL_DIR%/boot/%ARCH%/initramfs-linux.img
 }
 

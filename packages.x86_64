@@ -2,7 +2,7 @@ archlinux-keyring
 base
 base-devel
 linux
-linux-firmware
+#linux-firmware
 intel-ucode
 amd-ucode
 dracut
@@ -37,7 +37,7 @@ lvm2
 mdadm
 mtools
 nano
-nmap
+#nmap
 ntfs-3g
 openssh
 rsync
