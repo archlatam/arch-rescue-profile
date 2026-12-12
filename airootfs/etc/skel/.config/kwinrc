@@ -1,0 +1,11 @@
+[Desktops]
+Id_1=554642c8-9b25-45c3-aa87-38d94dd3e27b
+Number=1
+Rows=1
+
+[Tiling][554642c8-9b25-45c3-aa87-38d94dd3e27b][0766588b-eca0-4f91-ba49-2c7ed6f17eb9]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Xwayland]
+Scale=1

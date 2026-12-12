@@ -7,9 +7,12 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 - Kernel `linux` oficial de Arch; `linux-firmware`, `intel-ucode` y `amd-ucode` incluidos explícitamente (`base` no los trae como dependencia). dracut prepone el microcode al initramfs, así que no hacen falta líneas `initrd` adicionales en los menús.
 - initramfs generado con **dracut** usando el módulo `dmsquash-live`; no se usa `mkinitcpio` ni `mkinitcpio-archiso`.
 - La imagen `airootfs.erofs` se monta como base y se crea un overlay `rw` sobre `/`.
-- Arranque **BIOS Legacy** (syslinux) y **UEFI** (GRUB), ambos configurados en `profiledef.sh`.
+- Arranque **BIOS Legacy** (syslinux) y **UEFI** (GRUB), ambos configurados en `profiledef.sh`. El menú BIOS usa `vesamenu.c32` con `syslinux/splash.png` de Core Linux (estilo perfil `releng`); el menú GRUB también muestra `Core Linux`.
 - El arranque ISO-desde-archivo (loopback) no está soportado con dracut: `grub/loopback.cfg.disabled` se conserva solo como referencia y no se copia a la ISO.
 - Usuario `root` sin contraseña y herramientas de rescate (clonezilla, testdisk, ddrescue, etc.).
+- Red gestionada por **NetworkManager** (con `plasma-nm` y DHCP automático); se deshabilitó `systemd-networkd` para evitar conflictos.
+- Audio con **PipeWire + WirePlumber + pipewire-pulse**, firmware `sof-firmware`/`alsa-firmware` y applet `plasma-pa`.
+- Bluetooth con `bluez`/`bluez-utils` y `bluedevil`.
 - Usuario `liveuser` (sin contraseña, grupo `wheel` con `sudo` sin contraseña) con autologin en `tty1`; el hook que lo crea se elimina del resultado.
 - KDE Plasma se inicia automáticamente en Wayland desde `~/.bash_profile` del `liveuser`, sin SDDM y sin copiar la personalización de EndeavourOS. Hay un `~/.xinitrc` mínimo para `startx` como alternativa X11.
 - Archivos `airootfs/root/` y `airootfs/usr/local/` tomados del perfil `releng` de archiso.
