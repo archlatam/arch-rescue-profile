@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+
+ROOT="${1:?falta la raíz del sistema instalado}"
+SRC=/run/initramfs/live/arch/boot
+
+case "$(awk -F': ' '/^vendor_id/{print $2; exit}' /proc/cpuinfo)" in
+    GenuineIntel) usar=intel-ucode; quitar=amd-ucode ;;
+    AuthenticAMD) usar=amd-ucode;   quitar=intel-ucode ;;
+    *) echo "CPU no reconocida, no se cambia nada"; exit 0 ;;
+esac
+
+if chroot "$ROOT" pacman -Q "$quitar" &>/dev/null; then
+    chroot "$ROOT" pacman -Rn --noconfirm "$quitar"
+fi
+
+install -Dm644 "$SRC/$usar.img" "$ROOT/boot/$usar.img"
