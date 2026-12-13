@@ -1,0 +1,11 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Limpiando INSTALLED_DB de la base local...
+When = PostTransaction
+Exec = /usr/bin/find /var/lib/pacman/local -type f -name desc -exec /usr/bin/sed -i '/^%INSTALLED_DB%$/,+2d' {} +

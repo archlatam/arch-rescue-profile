@@ -4,14 +4,22 @@
 
 set -euo pipefail
 
-for f in /usr/lib/os-release /etc/os-release; do
-    [[ -f "$f" ]] || continue
-    sed -i \
-        -e 's/^NAME="Arch Linux"/NAME="Core Linux"/' \
-        -e 's/^PRETTY_NAME="Arch Linux"/PRETTY_NAME="Core Linux"/' \
-        "$f"
-done
+cat > /usr/lib/os-release <<'EOF'
+NAME="CoreOS Linux"
+PRETTY_NAME="CoreOS Linux"
+ID="coreos"
+ID_LIKE="arch"
+BUILD_ID=rolling
+VERSION_CODENAME=Pampa
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlatam.github.io/"
+DOCUMENTATION_URL="https://archlatam.github.io/"
+SUPPORT_URL="https://archlatam.github.io/"
+BUG_REPORT_URL="https://archlatam.github.io/"
+PRIVACY_POLICY_URL="https://archlatam.github.io/"
+LOGO="corelinux"
+EOF
 
-printf 'Welcome to Core Linux \\r (\\l)\n\n' > /etc/issue
+printf 'Welcome to CoreOS Linux \\r (\\l)\n\n' > /etc/issue
 
 rm -f /root/coreos-branding.sh

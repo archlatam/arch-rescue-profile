@@ -48,8 +48,8 @@ popupHeight=509
 popupWidth=647
 
 [Containments][2][Applets][3][Configuration][General]
-favoritesPortedToKAstats=true
 highlightNewlyInstalledApps=false
+icon=/usr/share/pixmaps/corelinux.svg
 
 [Containments][2][Applets][4]
 immutability=1

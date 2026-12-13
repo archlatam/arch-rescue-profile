@@ -43,6 +43,7 @@ openssh
 rsync
 smartmontools
 sudo
+squashfs-tools
 testdisk
 wget
 xfsprogs
@@ -102,7 +103,7 @@ plasma-browser-integration
 plasma-desktop
 plasma-disks
 plasma-keyboard
-#plasma-login-manager
+plasma-login-manager
 plasma-nm
 plasma-pa
 plasma-systemmonitor
@@ -162,3 +163,4 @@ xf86-input-vmmouse
 hyperv
 
 calamares-dev-v2
+ckbcomp

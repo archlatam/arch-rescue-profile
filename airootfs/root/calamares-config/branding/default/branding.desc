@@ -121,18 +121,18 @@ navigation: widget
 # are visible as buttons there if the corresponding *show* keys
 # are set to "true" (they can also be overridden).
 strings:
-    productName:         Helix Linux 
-    shortProductName:    Helix Linux 
+    productName:         CoreOS Linux 
+    shortProductName:    CoreOS Linux
     version:             2026.1 
     shortVersion:        2026.1
-    versionedName:       Helix GNU/Linux 2026.1 "
-    shortVersionedName:  helix 2023.3
-    bootloaderEntryName: helix 
+    versionedName:       CoreOS Linux GNU/Linux 2026.1 "
+    shortVersionedName:  CoreOS 2023.3
+    bootloaderEntryName: CoreOS 
     productUrl:          https://archlatam.github.io/
-    supportUrl:          https://archlatam.github.io/
+    supportUrl:          https://github.com/archlatam/support
     knownIssuesUrl:      https://archlatam.github.io/
     releaseNotesUrl:     https://archlatam.github.io/
-    donateUrl:           https://archlatam.github.io/
+    #donateUrl:           https://archlatam.github.io/
 
 # These images are loaded from the branding module directory.
 #
@@ -163,10 +163,10 @@ strings:
 # These filenames can also use substitutions from os-release (see above).
 images:
     # productBanner:       "banner.png"
-    productIcon:         "squid.png"
-    productLogo:         "squid.png"
+    productIcon:         "logo.png"
+    productLogo:         "logo.png"
     # productWallpaper:    "wallpaper.png"
-    productWelcome:      "languages.png"
+    # productWelcome:      "languages.png"
 
 # Colors for text and background components.
 #
@@ -178,7 +178,7 @@ images:
 #
 # These colors can **also** be set through the stylesheet, if the
 # branding component also ships a stylesheet.qss. Then they are
-# the corresponding CSS attributes of #sidebarApp.
+# the corresponding CSS attributes of #sidebarApp. 1e1e2e
 style:
    SidebarBackground:        "#292F34"
    SidebarText:              "#FFFFFF"

@@ -2,8 +2,8 @@
 # shellcheck disable=SC2034
 
 iso_name="coreos"
-iso_label="ARCH_RESCUE"
-iso_publisher="Arch Linux <https://archlinux.org>"
+iso_label="COREOS_LINUX"
+iso_publisher="ArchLatam <https://archlatam.github.io>"
 iso_application="CoreOS Live KDE Plasma"
 iso_version="1.0"
 install_dir="arch"
@@ -20,6 +20,7 @@ file_permissions=(
   ["/etc/sudoers.d"]="0:0:750"
   ["/etc/sudoers.d/g_wheel"]="0:0:440"
   ["/root"]="0:0:750"
+  ["/etc/polkit-1/rules.d"]="0:0:750"
   ["/root/.automated_script.sh"]="0:0:755"
   ["/usr/local/bin/choose-mirror"]="0:0:755"
   ["/usr/local/bin/Installation_guide"]="0:0:755"
