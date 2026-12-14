@@ -1,6 +1,8 @@
 archlinux-keyring
 base
 base-devel
+bash-completion
+btop
 linux
 linux-firmware
 intel-ucode
