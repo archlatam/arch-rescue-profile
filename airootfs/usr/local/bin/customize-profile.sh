@@ -17,5 +17,9 @@ if [[ -d /root/calamares-config ]]; then
    rm -rf /root/calamares-config
 fi
 
+# KPMcore informa "Btrfs": comparar sin distinguir mayúsculas
+sed -i -E 's/partition\["fs"\] (==|in) (\(?"btrfs")/partition["fs"].lower() \1 \2/g; s/partition\.get\("fs"\) == "btrfs"/partition.get("fs", "").lower() == "btrfs"/g' \
+    /usr/lib/calamares/modules/{fstab,bootloader,grubcfg,postcfg}/main.py
+
 # Este script solo se usa durante el build.
 rm -f /usr/local/bin/customize-profile.sh
