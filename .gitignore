@@ -19,3 +19,5 @@ airootfs/etc/resolv.conf
 
 # Registro local de la sesión (no subir)
 historial-sesion.txt
+session.log
+revisar.txt
