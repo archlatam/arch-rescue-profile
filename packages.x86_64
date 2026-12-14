@@ -48,6 +48,7 @@ rsync
 smartmontools
 sudo
 squashfs-tools
+systemd-resolvconf
 testdisk
 wget
 xfsprogs
@@ -114,6 +115,7 @@ plasma-systemmonitor
 plasma-workspace
 powerdevil
 print-manager
+qt6-multimedia-ffmpeg
 tesseract-data-eng
 spectacle
 xdg-desktop-portal-kde
@@ -166,5 +168,10 @@ qemu-guest-agent
 xf86-input-vmmouse
 hyperv
 
+# Fonts
+gnu-free-fonts
+noto-fonts-emoji
+
+# Compilacion
 calamares-dev-v2
 ckbcomp
