@@ -21,3 +21,6 @@ airootfs/etc/resolv.conf
 historial-sesion.txt
 session.log
 revisar.txt
+
+# El tema de GRUB necesita su theme.txt
+!grub/themes/**/theme.txt
