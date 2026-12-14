@@ -60,7 +60,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 40
         width: parent.width - 80
-        text: "No apagues el equipo. La instalación puede tardar unos minutos."
+        text: "Do not turn off the device. The installation may take a few minutes."
         color: c.subtext
         font.pixelSize: 13
         wrapMode: Text.WordWrap
