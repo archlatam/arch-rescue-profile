@@ -1,184 +1,324 @@
 /*
  * SPDX-FileCopyrightText: no
  * SPDX-License-Identifier: CC0-1.0
- */
-
-/*
-A branding component can ship a stylesheet (like this one)
-which is applied to parts of the Calamares user-interface.
-In principle, all parts can be styled through CSS.
-Missing parts should be filed as issues.
-
-The IDs are based on the object names in the C++ code.
-You can use the Debug Dialog to find out object names:
-  - Open the debug dialog
-  - Choose tab *Tools*
-  - Click *Widget Tree* button
-The list of object names is printed in the log.
-
-Documentation for styling Qt Widgets through a stylesheet
-can be found at
-    https://doc.qt.io/qt-5/stylesheet-examples.html
-    https://doc.qt.io/qt-5/stylesheet-reference.html
-In Calamares, styling widget classes is supported (e.g.
-using `QComboBox` as a selector).
-
-This example stylesheet has all the actual styling commented out.
-The examples are not exhaustive.
-
-*/
-
-/*** Generic Widgets.
  *
- * You can style **all** widgets of a given class by selecting
- * the class name. Some widgets have specialized sub-selectors.
- */
-
-/*
-QPushButton { background-color: green; }
-*/
-
-/*** Main application window.
+ * CoreOS Linux - hoja de estilo de Calamares.
  *
- * The main application window has the sidebar, which in turn
- * contains a logo and a list of items -- note that the list
- * can **not** be styled, since it has its own custom C++
- * delegate code.
- */
-
-/*
-#mainApp { }
-#sidebarApp { }
-#logoApp { }
-*/
-
-/*** Welcome module.
+ * Paleta tomada del logo (usr/share/pixmaps/corelinux.svg):
+ *   base       #1b1f27    barra lateral  #14171c    superficie #2a313c
+ *   borde      #3d4653    texto          #e8edf4    texto suave #aab4c2
+ *   naranja    #ff9a1f    ambar          #ffb547    grafito     #5f6b7a
  *
- * There are plenty of parts, but the buttons are the most interesting
- * ones (donate, release notes, ...). The little icon image can be
- * styled through *qproperty-icon*, which is a little obscure.
- * URLs can reference the QRC paths of the Calamares application
- * or loaded via plugins or within the filesystem. There is no
- * comprehensive list of available icons, though.
- */
-
-/*
-QPushButton#aboutButton { qproperty-icon: url(:/data/images/release.svg); }
-#donateButton,
-#supportButton,
-#releaseNotesButton,
-#knownIssuesButton { qproperty-icon: url(:/data/images/help.svg); }
-*/
-
-/*** Partitioning module.
+ * Los widget que Calamares pinta a mano (mapa de particiones) rellenan con
+ * palette().window() y escriben con pluma negra fija, por eso ese panel se
+ * mantiene claro; el resto de la interfaz va oscura.
  *
- * Many moving parts, which you will need to experiment with.
+ * Los selectores son los nombres de clase y de objeto del codigo C++.
  */
 
-/*
-#bootInfoIcon { }
-#bootInfoLable { }
-#deviceInfoIcon { }
-#defineInfoLabel { }
-#scrollAreaWidgetContents { }
-#partitionBarView { }
-*/
-
-/*** Licensing module.
- *
- * The licensing module paints individual widgets for each of
- * the licenses. The item can be collapsed or expanded.
- */
-
-/*
-#licenseItem {  }
-#licenseItemFullText {  }
-*/
-
-/* ── Helix Linux: Catppuccin Mocha (igual que niri/GTK/Kvantum) ── */
-/* Paleta: base #1e1e2e · mantle #181825 · crust #11111b · text #cdd6f4
-   mauve #cba6f7 · blue #89b4fa · green #a6e3a1 · surface1 #45475a */
-
-#mainApp {
-    background-color: #1e1e2e;
-    color: #cdd6f4;
+/* Fondo global: evita que las páginas sin fondo propio (bienvenida, resumen,
+   etc.) muestren el fondo del escritorio o el color claro por defecto. */
+QWidget {
+    background-color: #1b1f27;
+    color: #e8edf4;
 }
 
-/* Calamares aplica margenes de layout a cada pagina (ViewManager::insertViewStep)
-   y la franja del progress bar queda fuera del QML del slideshow. Pintamos esos
-   contenedores del mismo tono que buttons.png para que no aparezcan bordes blancos. */
+#mainApp,
 #viewManager,
 #viewManagerStack,
+#WelcomePage,
+#summaryStep,
 #slideshow,
 #slideshow QTabWidget,
 #slideshow QQuickWidget,
 #exec-progress,
-#exec-message {
-    background-color: #1e1e2e;
+#exec-message,
+QStackedWidget,
+QDialog,
+QScrollArea,
+QAbstractScrollArea {
+    background-color: #1b1f27;
+    color: #e8edf4;
 }
 
-#sidebarApp {
-    background-color: #1e1e2e;
-    color: #cdd6f4;
+/* Mapa de particiones: PartitionBarsView y PartitionLabelsView rellenan con
+   palette().window() y escriben con pluma negra fija (Qt::black), asi que el
+   panel se fuerza claro para que las etiquetas se lean. */
+#partitionBarView,
+#partitionLabel {
+    background-color: #d7dee8;
+    color: #14171c;
 }
 
-QLabel, QCheckBox, QRadioButton, QGroupBox {
-    color: #cdd6f4;
+PartitionSplitterWidget {
+    background-color: #d7dee8;
+    color: #14171c;
 }
 
-QLineEdit, QComboBox, QSpinBox, QTextEdit {
-    background-color: #181825;
-    color: #cdd6f4;
-    border: 1px solid #45475a;
-    border-radius: 3px;
-    padding: 2px 4px;
+#sidebarApp,
+#logoApp,
+#sidebarApp QTreeView {
+    background-color: #14171c;
+    color: #aab4c2;
+    border: none;
+}
+
+/* Los QLabel heredan el fondo del contenedor; el resumen pinta su propia caja. */
+QLabel,
+QCheckBox,
+QRadioButton,
+QGroupBox {
+    background: transparent;
+    color: #e8edf4;
+}
+
+QLabel#summaryTitle {
+    color: #ffb547;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+QLabel#summaryItemTitle {
+    color: #ffb547;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QLabel#summaryItemBody {
+    background-color: #242a34;
+    color: #dfe6ee;
+    border: 1px solid #2f3742;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+QLineEdit,
+QComboBox,
+QSpinBox,
+QDoubleSpinBox,
+QTextEdit,
+QPlainTextEdit,
+QTextBrowser {
+    background-color: #14171c;
+    color: #e8edf4;
+    border: 1px solid #3d4653;
+    border-radius: 4px;
+    padding: 3px 6px;
+    selection-background-color: #ff9a1f;
+    selection-color: #14171c;
+}
+
+/* Flecha del desplegable dibujada con bordes: no depende de iconos externos
+   y se ve sobre el fondo oscuro (la flecha nativa sería oscura sobre oscuro). */
+QComboBox::down-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #aab4c2;
+    margin-right: 8px;
+}
+
+QComboBox::down-arrow:on {
+    border-top-color: #ff9a1f;
+}
+
+QComboBox QAbstractItemView,
+QListView,
+QTreeView,
+QTableView {
+    background-color: #14171c;
+    color: #e8edf4;
+    border: 1px solid #3d4653;
+    selection-background-color: #ff9a1f;
+    selection-color: #14171c;
+    alternate-background-color: #1b1f27;
 }
 
 QPushButton {
-    background-color: #45475a;
-    color: #cdd6f4;
-    border: 1px solid #585b70;
-    border-radius: 4px;
-    padding: 4px 10px;
+    background-color: #2a313c;
+    color: #e8edf4;
+    border: 1px solid #3d4653;
+    border-radius: 5px;
+    padding: 5px 14px;
 }
 
 QPushButton:hover {
-    background-color: #585b70;
+    background-color: #353e4b;
+    border-color: #5f6b7a;
 }
 
-QPushButton:pressed {
-    background-color: #cba6f7;
-    color: #11111b;
+QPushButton:pressed,
+QPushButton:checked {
+    background-color: #ff9a1f;
+    color: #14171c;
+    border-color: #ffb547;
 }
 
 QPushButton:disabled {
-    background-color: #313244;
-    color: #585b70;
+    background-color: #20252d;
+    color: #5f6b7a;
+    border-color: #2a313c;
+}
+
+/* Botón principal (Siguiente) en naranja para destacar la acción. */
+QPushButton#view-button-next {
+    background-color: #ff9a1f;
+    color: #14171c;
+    border: 1px solid #ffb547;
+    font-weight: 600;
+}
+
+QPushButton#view-button-next:hover {
+    background-color: #ffb547;
+}
+
+QPushButton#view-button-next:disabled {
+    background-color: #3a2a12;
+    color: #8a6a3a;
+    border-color: #4a3416;
+}
+
+QPushButton#aboutButton,
+QPushButton#debugButton {
+    background: transparent;
+    border: none;
+    color: #aab4c2;
 }
 
 QProgressBar {
-    background-color: #181825;
-    border: 1px solid #45475a;
-    border-radius: 3px;
+    background-color: #14171c;
+    border: 1px solid #3d4653;
+    border-radius: 5px;
     text-align: center;
-    color: #cdd6f4;
+    color: #e8edf4;
+    min-height: 18px;
 }
 
 QProgressBar::chunk {
-    background-color: #cba6f7;
+    background-color: #ff9a1f;
+    border-radius: 4px;
 }
 
 QTabWidget::pane {
-    border: 1px solid #45475a;
+    background-color: #1b1f27;
+    border: 1px solid #3d4653;
 }
 
 QTabBar::tab {
-    background: #181825;
-    color: #cdd6f4;
-    padding: 4px 10px;
+    background: #14171c;
+    color: #aab4c2;
+    padding: 6px 12px;
 }
 
 QTabBar::tab:selected {
-    background: #cba6f7;
-    color: #11111b;
+    background: #ff9a1f;
+    color: #14171c;
+}
+
+QGroupBox {
+    border: 1px solid #3d4653;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: #ffb547;
+}
+
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+}
+
+QCheckBox::indicator:unchecked,
+QRadioButton::indicator:unchecked {
+    background-color: #14171c;
+    border: 1px solid #5f6b7a;
+}
+
+QRadioButton::indicator {
+    border-radius: 8px;
+}
+
+QCheckBox::indicator:checked,
+QRadioButton::indicator:checked {
+    background-color: #ff9a1f;
+    border: 1px solid #ffb547;
+}
+
+QCheckBox::indicator:checked {
+    /* Esquinas redondeadas: distingue el check del indicador circular del radio. */
+    border-radius: 3px;
+}
+
+QHeaderView::section {
+    background-color: #242a34;
+    color: #e8edf4;
+    border: 0;
+    border-right: 1px solid #3d4653;
+    padding: 4px 6px;
+}
+
+QToolTip {
+    background-color: #14171c;
+    color: #e8edf4;
+    border: 1px solid #ff9a1f;
+    padding: 4px;
+}
+
+QMenu {
+    background-color: #14171c;
+    color: #e8edf4;
+    border: 1px solid #3d4653;
+}
+
+QMenu::item:selected {
+    background-color: #ff9a1f;
+    color: #14171c;
+}
+
+QScrollBar:vertical {
+    background: #14171c;
+    width: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: #3d4653;
+    min-height: 24px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #ff9a1f;
+}
+
+QScrollBar:horizontal {
+    background: #14171c;
+    height: 10px;
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background: #3d4653;
+    min-width: 24px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #ff9a1f;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line,
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+    border: none;
 }

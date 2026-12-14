@@ -16,16 +16,16 @@ Item {
     function onActivate() { }
     function onLeave() { }
 
-    // Paleta Catppuccin Mocha, coherente con niri/GTK/Qt del live.
+    // Paleta CoreOS: grafito + naranja del logo (corelinux.svg).
     QtObject {
         id: c
-        readonly property string base:     "#1e1e2e"
-        readonly property string mantle:   "#181825"
-        readonly property string text:     "#cdd6f4"
-        readonly property string mauve:    "#cba6f7"
-        readonly property string blue:     "#89b4fa"
-        readonly property string green:    "#a6e3a1"
-        readonly property string surface1: "#45475a"
+        readonly property string base:     "#1b1f27"
+        readonly property string mantle:   "#14171c"
+        readonly property string text:     "#e8edf4"
+        readonly property string subtext:  "#aab4c2"
+        readonly property string orange:   "#ff9a1f"
+        readonly property string amber:    "#ffb547"
+        readonly property string graphite: "#5f6b7a"
     }
 
     Image {
@@ -35,13 +35,33 @@ Item {
         clip: true
     }
 
+    Image {
+        source: "logo.png"
+        width: 140
+        height: 140
+        fillMode: Image.PreserveAspectFit
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 70
+    }
+
+    Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 230
+        text: "Instalando CoreOS Linux…"
+        color: c.amber
+        font.pixelSize: 22
+        font.bold: true
+    }
+
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 28
-        width: parent.width - 40
-        text: "Installing CoreOS Linux...."
-        color: c.text
+        anchors.bottomMargin: 40
+        width: parent.width - 80
+        text: "No apagues el equipo. La instalación puede tardar unos minutos."
+        color: c.subtext
         font.pixelSize: 13
         wrapMode: Text.WordWrap
         horizontalAlignment: Text.AlignHCenter

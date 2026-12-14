@@ -11,7 +11,7 @@ systemctl enable bluetooth
 
 xdg-user-dirs-update || true
 
-# La configuración de Helix sobrescribe la que trae el paquete.
+# La configuración propia de CoreOS sobrescribe la que trae el paquete.
 if [[ -d /root/calamares-config ]]; then
    cp -rf /root/calamares-config/. /etc/calamares/
    rm -rf /root/calamares-config
