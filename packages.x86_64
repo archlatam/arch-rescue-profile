@@ -179,6 +179,7 @@ calamares-dev-v2
 ckbcomp
 
 ## Kernel "core" (7.3.9) + modulo NVIDIA abierto para rescate
+pahole
 core
 core-headers
 core-nvidia-open

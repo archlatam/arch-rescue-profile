@@ -28,4 +28,5 @@ file_permissions=(
   ["/usr/local/bin/customize-profile.sh"]="0:0:755"
   ["/usr/local/bin/calamares-dracut-nvidia.sh"]="0:0:755"
   ["/usr/local/bin/calamares-ensure-swap.sh"]="0:0:755"
+  ["/usr/local/bin/xdg-open"]="0:0:755"
 )

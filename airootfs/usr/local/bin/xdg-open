@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Live ISO: los enlaces http(s) siempre se abren con Firefox.
+# /usr/local/bin va antes que /usr/bin en el PATH de la sesión live.
+case "${1:-}" in
+    http://*|https://*)
+        exec /usr/bin/firefox "$@"
+        ;;
+esac
+exec /usr/bin/xdg-open "$@"
