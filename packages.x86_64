@@ -160,8 +160,6 @@ libva-intel-driver
 gst-plugin-va
 vpl-gpu-rt
 gtkmm3
-xf86-video-vmware
-xf86-input-vmmouse
 
 ## VM guest tools
 open-vm-tools
@@ -169,6 +167,7 @@ virtualbox-guest-utils
 spice-vdagent
 qemu-guest-agent
 xf86-input-vmmouse
+xf86-video-vmware
 hyperv
 
 # Fonts
