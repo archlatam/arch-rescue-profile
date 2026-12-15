@@ -26,4 +26,6 @@ file_permissions=(
   ["/usr/local/bin/Installation_guide"]="0:0:755"
   ["/usr/local/bin/livecd-sound"]="0:0:755"
   ["/usr/local/bin/customize-profile.sh"]="0:0:755"
+  ["/usr/local/bin/calamares-dracut-nvidia.sh"]="0:0:755"
+  ["/usr/local/bin/calamares-ensure-swap.sh"]="0:0:755"
 )

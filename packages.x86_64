@@ -4,6 +4,7 @@ base-devel
 bash-completion
 btop
 linux
+linux-headers
 linux-firmware
 intel-ucode
 amd-ucode
@@ -175,3 +176,9 @@ noto-fonts-emoji
 # Compilacion
 calamares-dev-v2
 ckbcomp
+
+## Kernel "core" (7.3.9) + modulo NVIDIA abierto para rescate
+core
+core-headers
+core-nvidia-open
+nvidia-utils
