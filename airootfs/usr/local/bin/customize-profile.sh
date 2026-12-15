@@ -4,6 +4,8 @@
 
 systemctl enable NetworkManager
 systemctl enable bluetooth
+# Servicios de guest tools para máquinas virtuales
+systemctl enable qemu-guest-agent spice-vdagent vboxservice vmtoolsd vmware-vmblock-fuse vgauth 2>/dev/null || true
 #systemctl enable plasmalogin
 #systemctl enable remove-nvidia
 #systemctl enable load-nouveau
