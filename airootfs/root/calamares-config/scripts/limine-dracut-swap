@@ -58,10 +58,7 @@ if ! pacman -Qq "$PACKAGE" >/dev/null 2>&1; then
     exit 1
 fi
 
-if pacman -Qq "$OLD_PACKAGE" >/dev/null 2>&1; then
-    echo "ERROR: El paquete antiguo sigue instalado."
-    exit 1
-fi
+# limine-dracut-support "provides" limine-entry-tool, así que no se comprueba el paquete antiguo.
 
 echo "=========================================="
 echo "Limine Dracut Support instalado correctamente."
