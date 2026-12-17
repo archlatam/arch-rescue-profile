@@ -1,8 +1,28 @@
 #!/bin/bash
-# Solo si el usuario eligió Limine: instala el soporte para dracut y crea las entradas.
-set -euo pipefail
-[ -f /etc/default/limine ] || exit 0
+# SourceCore Arch - Limine Update
+# Configura las entradas de arranque.
 
-# pacstrap instala limine-entry-tool; --ask 4 acepta reemplazarlo por el paquete en conflicto.
-pacman -S --noconfirm --needed --ask 4 limine-dracut-support
+set -Eeuo pipefail
+
+# Solo ejecutar si se seleccionó Limine.
+if [[ ! -f /etc/default/limine ]]; then
+    echo "Limine no seleccionado. Omitiendo actualización."
+    exit 0
+fi
+
+# Comprobar que la sustitución anterior funcionó.
+if ! pacman -Qq limine-dracut-support >/dev/null 2>&1; then
+    echo "ERROR: limine-dracut-support no está instalado."
+    exit 1
+fi
+
+echo "Ejecutando actualización de entradas Limine..."
+
+if ! command -v limine-update >/dev/null 2>&1; then
+    echo "ERROR: No se encuentra el comando limine-update."
+    exit 1
+fi
+
 limine-update
+
+echo "Entradas de Limine actualizadas correctamente."

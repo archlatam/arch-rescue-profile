@@ -1,44 +1,69 @@
 #!/bin/bash
 # SourceCore Arch - Limine Dracut Support
-# Sustituye limine-entry-tool por limine-dracut-support.
+# Instalación local sin sincronización de repositorios.
 
-set -euo pipefail
+set -Eeuo pipefail
 
 PACKAGE="limine-dracut-support"
 OLD_PACKAGE="limine-entry-tool"
+PACKAGE_DIR="/opt/sourcecore/packages"
+LOCAL_PACKAGE="${PACKAGE_DIR}/limine-dracut-support-1.41.1-1-x86_64.pkg.tar.zst"
 
-# Solo ejecutar si el usuario eligió Limine.
+echo "Preparando sustitución de Limine Dracut Support..."
+
+# Comprobar que Limine fue seleccionado.
 if ! pacman -Qq limine >/dev/null 2>&1; then
     echo "Limine no está instalado. Omitiendo sustitución."
     exit 0
 fi
 
-# No hacer nada si ya está instalado.
+# Evitar reinstalaciones.
 if pacman -Qq "$PACKAGE" >/dev/null 2>&1; then
     echo "$PACKAGE ya está instalado."
     exit 0
 fi
 
-echo "Preparando instalación de $PACKAGE..."
-
-# Actualizar la base de datos del repositorio.
-pacman -Sy --noconfirm
-
-# Descargar primero el paquete.
-# Si falla, no eliminar el paquete anterior.
-if ! pacman -Sw --noconfirm --needed "$PACKAGE"; then
-    echo "ERROR: No se pudo descargar $PACKAGE."
-    echo "Se conserva $OLD_PACKAGE."
+# Comprobar paquete local.
+if [[ ! -f "$LOCAL_PACKAGE" ]]; then
+    echo "ERROR: No se encuentra el paquete:"
+    echo "$LOCAL_PACKAGE"
     exit 1
 fi
 
-# Eliminar el paquete conflictivo.
-if pacman -Qq "$OLD_PACKAGE" >/dev/null 2>&1; then
-    pacman -R --noconfirm "$OLD_PACKAGE"
+# Validar paquete.
+if ! pacman -Qip "$LOCAL_PACKAGE" >/dev/null 2>&1; then
+    echo "ERROR: El paquete local no es válido."
+    exit 1
 fi
 
-# Instalar el paquete nuevo.
-pacman -S --noconfirm --needed "$PACKAGE"
+# Comprobar nombre del paquete.
+if ! pacman -Qip "$LOCAL_PACKAGE" |
+    grep -Eq '^(Name|Nombre)[[:space:]]*:[[:space:]]*limine-dracut-support$'; then
+    echo "ERROR: El archivo no corresponde a $PACKAGE."
+    exit 1
+fi
 
+echo "Instalando $PACKAGE desde el paquete local..."
+
+# Pacman gestiona automáticamente el conflicto.
+# No se sincronizan repositorios.
+if ! pacman -U --noconfirm --ask 4 "$LOCAL_PACKAGE"; then
+    echo "ERROR: Falló la instalación de $PACKAGE."
+    exit 1
+fi
+
+# Verificar instalación.
+if ! pacman -Qq "$PACKAGE" >/dev/null 2>&1; then
+    echo "ERROR: No se pudo confirmar la instalación."
+    exit 1
+fi
+
+if pacman -Qq "$OLD_PACKAGE" >/dev/null 2>&1; then
+    echo "ERROR: El paquete antiguo sigue instalado."
+    exit 1
+fi
+
+echo "=========================================="
 echo "Limine Dracut Support instalado correctamente."
+echo "=========================================="
 
