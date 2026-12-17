@@ -6,7 +6,6 @@ out/
 *.sfs
 *.sqfs
 *.log
-*.txt
 skel-dracut/
 
 # Residuos generados dentro del skel de KDE
@@ -24,3 +23,4 @@ revisar.txt
 
 # El tema de GRUB necesita su theme.txt
 !grub/themes/**/theme.txt
+!airootfs/root/calamares-config/grub-themes/**/theme.txt

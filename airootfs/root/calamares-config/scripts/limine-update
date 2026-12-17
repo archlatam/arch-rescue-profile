@@ -1,5 +1,8 @@
 #!/bin/bash
-# Regenera limine.conf/entradas solo si el usuario eligió Limine.
+# Solo si el usuario eligió Limine: instala el soporte para dracut y crea las entradas.
 set -euo pipefail
 [ -f /etc/default/limine ] || exit 0
-limine-update || true
+
+# pacstrap instala limine-entry-tool; --ask 4 acepta reemplazarlo por el paquete en conflicto.
+pacman -S --noconfirm --needed --ask 4 limine-dracut-support
+limine-update
