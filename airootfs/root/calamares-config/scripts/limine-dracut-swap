@@ -1,16 +1,44 @@
 #!/bin/bash
-# Sustituye limine-entry-tool (añadido por pacstrap) por limine-dracut-support.
+# SourceCore Arch - Limine Dracut Support
+# Sustituye limine-entry-tool por limine-dracut-support.
+
 set -euo pipefail
 
-# Solo si el usuario eligió Limine.
-pacman -Qq limine >/dev/null 2>&1 || exit 0
+PACKAGE="limine-dracut-support"
+OLD_PACKAGE="limine-entry-tool"
 
-# Si ya está el tool de dracut, no hacemos nada.
-pacman -Qq limine-dracut-support >/dev/null 2>&1 && exit 0
-
-# limine-dracut-support conflicts con limine-entry-tool: quitar primero.
-if pacman -Qq limine-entry-tool >/dev/null 2>&1; then
-    pacman -R --noconfirm limine-entry-tool
+# Solo ejecutar si el usuario eligió Limine.
+if ! pacman -Qq limine >/dev/null 2>&1; then
+    echo "Limine no está instalado. Omitiendo sustitución."
+    exit 0
 fi
 
-pacman -S --noconfirm --needed limine-dracut-support
+# No hacer nada si ya está instalado.
+if pacman -Qq "$PACKAGE" >/dev/null 2>&1; then
+    echo "$PACKAGE ya está instalado."
+    exit 0
+fi
+
+echo "Preparando instalación de $PACKAGE..."
+
+# Actualizar la base de datos del repositorio.
+pacman -Sy --noconfirm
+
+# Descargar primero el paquete.
+# Si falla, no eliminar el paquete anterior.
+if ! pacman -Sw --noconfirm --needed "$PACKAGE"; then
+    echo "ERROR: No se pudo descargar $PACKAGE."
+    echo "Se conserva $OLD_PACKAGE."
+    exit 1
+fi
+
+# Eliminar el paquete conflictivo.
+if pacman -Qq "$OLD_PACKAGE" >/dev/null 2>&1; then
+    pacman -R --noconfirm "$OLD_PACKAGE"
+fi
+
+# Instalar el paquete nuevo.
+pacman -S --noconfirm --needed "$PACKAGE"
+
+echo "Limine Dracut Support instalado correctamente."
+

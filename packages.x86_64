@@ -175,7 +175,7 @@ gnu-free-fonts
 noto-fonts-emoji
 
 # Compilacion
-calamares-dev-v2
+calamares-dev-v3
 ckbcomp
 
 ## Kernel "core" (7.3.9) + modulo NVIDIA abierto para rescate
