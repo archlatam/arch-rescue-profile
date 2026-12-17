@@ -1,0 +1,5 @@
+#!/bin/bash
+# Regenera limine.conf/entradas solo si el usuario eligió Limine.
+set -euo pipefail
+[ -f /etc/default/limine ] || exit 0
+limine-update || true
