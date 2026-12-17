@@ -31,7 +31,6 @@
       selected: false
       packages:
         - limine
-        - limine-dracut-support
         - limine-snapper-sync
 - name: "CoreOS Packages"
   description: "needed CoreOS packages"

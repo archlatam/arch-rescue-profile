@@ -1,0 +1,16 @@
+#!/bin/bash
+# Sustituye limine-entry-tool (añadido por pacstrap) por limine-dracut-support.
+set -euo pipefail
+
+# Solo si el usuario eligió Limine.
+pacman -Qq limine >/dev/null 2>&1 || exit 0
+
+# Si ya está el tool de dracut, no hacemos nada.
+pacman -Qq limine-dracut-support >/dev/null 2>&1 && exit 0
+
+# limine-dracut-support conflicts con limine-entry-tool: quitar primero.
+if pacman -Qq limine-entry-tool >/dev/null 2>&1; then
+    pacman -R --noconfirm limine-entry-tool
+fi
+
+pacman -S --noconfirm --needed limine-dracut-support
