@@ -124,7 +124,6 @@
         - nfs-utils
         - nilfs-utils
         - smartmontools
-        - unrar
         - unzip
         - zip
     - name: "fonts"
@@ -207,7 +206,6 @@
     - ark
     - bluedevil
     - breeze-gtk
-    - core-wallpapers
     - dolphin
     - ffmpegthumbs
     - filelight
@@ -311,10 +309,10 @@
     - orca
 - name: "Plymouth"
   description: "Splash screen on boot"
-  hidden: false
+  hidden: true
   expanded: true
   selected: false
-  critical: true
+  critical: false
   packages:
     - plymouth
     - plymouth-kcm

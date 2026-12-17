@@ -1,0 +1,24 @@
+diff --git a/airootfs/root/calamares-config/settings.conf b/airootfs/root/calamares-config/settings.conf
+index 3b65e43..19fff98 100644
+--- a/airootfs/root/calamares-config/settings.conf
++++ b/airootfs/root/calamares-config/settings.conf
+@@ -186,15 +186,15 @@ sequence:
+   - luksbootkeyfile
+   - luksopenswaphookcfg
+   - shellprocess@resume
++  - networkcfg
++  - shellprocess@before
++  - packages
++  - shellprocess@post_pacstrap
+   - shellprocess@initramfs
+   - users
+   - displaymanager
+-  - networkcfg
+   - hwclock
+   - services-systemd
+-  - shellprocess@before
+-  - packages
+-  - shellprocess@post_pacstrap
+   - nvidiadrivers
+   - shellprocess@dracut_nvidia
+   - grubcfg
