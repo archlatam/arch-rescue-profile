@@ -21,4 +21,4 @@ blacklist nouveau
 options nouveau modeset=0
 EOF
 
-dracut -f --omit dmsquash-live /boot/initramfs-linux.img
+bash /etc/calamares/scripts/build-initramfs

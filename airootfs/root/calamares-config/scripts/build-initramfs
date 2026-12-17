@@ -1,0 +1,13 @@
+#!/bin/bash
+# Se ejecuta dentro del destino. La versión del kernel instalado puede no
+# coincidir con la del live, así que no se puede usar uname -r.
+set -euo pipefail
+
+moddir=
+for d in /usr/lib/modules/*/; do
+    [[ -f $d/pkgbase && $(<"$d/pkgbase") == linux ]] && moddir=${d%/}
+done
+[[ -n $moddir ]] || { echo "No se encontró el kernel linux" >&2; exit 1; }
+
+install -Dm644 "$moddir/vmlinuz" /boot/vmlinuz-linux
+dracut --force --kver "${moddir##*/}" /boot/initramfs-linux.img

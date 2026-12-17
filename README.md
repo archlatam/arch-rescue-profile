@@ -18,7 +18,7 @@ Perfil de [archiso](https://github.com/archlinux/archiso) para generar una ISO *
 - Archivos `airootfs/root/` y `airootfs/usr/local/` tomados del perfil `releng` de archiso.
 - Etiqueta de volumen: `ARCH_RESCUE`.
 - Branding `Core Linux`: el hook `10-coreos-branding.hook` cambia `NAME`/`PRETTY_NAME` en `os-release` antes de que dracut genere el initramfs, y escribe `/etc/issue` con `Welcome to Core Linux`. Así el arranque muestra `Core Linux dracut-… (Initramfs)` en vez de `Arch Linux`.
-- Instalador **Calamares** (`calamares-dev-v2`) instalado desde el repositorio `[archlatam]` mediante `packages.x86_64`; la configuración se basa en `helix-calamares-config` (`unpackfs` desde erofs, `shellprocess@copy_kernel` y `dracut`).
+- Instalador **Calamares** (`calamares-dev-v2`) instalado desde el repositorio `[archlatam]` mediante `packages.x86_64`; la configuración se basa en `helix-calamares-config` (instalación online con `pacstrap`; la lista de paquetes está en `modules/pacstrap.conf`).
 - Con Plasma se recomiendan 2–4 GiB de RAM (el overlay de dracut vive en tmpfs).
 
 ## Parámetros de arranque

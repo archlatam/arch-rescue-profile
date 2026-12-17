@@ -1,0 +1,11 @@
+#!/bin/bash
+# Reemplaza el script del paquete: este guarda la caché en el disco de destino
+# y no en la RAM del live. Uso (desde el módulo): pacstrap_calamares -c RAIZ PAQUETES...
+set -euo pipefail
+
+[[ ${1:-} == -c ]] && shift
+root=${1:?falta la raíz de destino}
+shift
+
+mkdir -p "$root"/var/{cache/pacman/pkg,lib/pacman,log}
+exec pacman -r "$root" -Sy --noconfirm --cachedir="$root/var/cache/pacman/pkg" "$@"
