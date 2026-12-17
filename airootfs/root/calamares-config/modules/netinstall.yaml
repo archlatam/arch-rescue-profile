@@ -38,7 +38,6 @@
   selected: true
   critical: true
   packages:
-    - coreos-settings
     - fastfetch
 - name: "Base-devel + Common packages"
   description: "Recommended. Don't change unless you know what you're doing (generic)."
@@ -209,7 +208,6 @@
     - bluedevil
     - breeze-gtk
     - core-wallpapers
-    - core-icons
     - dolphin
     - ffmpegthumbs
     - filelight
@@ -260,12 +258,18 @@
     - lib32-nvidia-utils
     - libva-nvidia-driver
 - name: "Firefox"
-  description: "Add firefox"
+  description: "Navegador Firefox (seleccionado por defecto)"
+  hidden: false
+  selected: true
+  critical: false
+  packages:
+    - firefox
+- name: "Brave"
+  description: "Navegador Brave (opcional)"
   hidden: false
   selected: false
   critical: false
   packages:
-    - firefox
     - brave-origin-bin
 - name: "LibreOffice and language pack"
   description: "Install LibreOffice with language support"

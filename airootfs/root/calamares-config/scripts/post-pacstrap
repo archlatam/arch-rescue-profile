@@ -12,6 +12,10 @@ install -m644 /etc/xdg/kicker-extra-favoritesrc "$ROOT/etc/xdg/"
 install -m755 /usr/local/bin/{calamares-dracut-nvidia.sh,calamares-ensure-swap.sh,xdg-open} "$ROOT/usr/local/bin/"
 install -m644 /etc/calamares/scripts/build-initramfs "$ROOT/etc/calamares/scripts/"
 
+# Icono CoreOS nuevo (sustituye al viejo paquete core-icons).
+install -Dm644 /usr/share/pixmaps/corelinux.svg "$ROOT/usr/share/pixmaps/corelinux.svg"
+install -Dm644 /usr/share/icons/corelinux.png "$ROOT/usr/share/icons/corelinux.png"
+
 # Tema GRUB del live para el sistema instalado.
 mkdir -p "$ROOT"/boot/grub/themes
 cp -a /etc/calamares/grub-themes/corelinux "$ROOT"/boot/grub/themes/
