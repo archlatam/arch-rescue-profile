@@ -45,17 +45,6 @@
   selected: true
   critical: true
   subgroups:
-    - name: "X-system"
-      description: "Default X-system"
-      selected: true
-      packages:
-        - libwnck3
-        - xorg-xdpyinfo
-        - xorg-server
-        - xorg-xinit
-        - xorg-xinput
-        - xorg-xkill
-        - xorg-xrandr
     - name: "Network"
       description: "Network apps drivers and tools"
       selected: true

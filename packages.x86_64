@@ -25,7 +25,6 @@ ddrescue
 dosfstools
 e2fsprogs
 exfatprogs
-f2fs-tools
 fsarchiver
 gptfdisk
 gsmartcontrol
@@ -46,7 +45,6 @@ squashfs-tools
 systemd-resolvconf
 testdisk
 wget
-xfsprogs
 
 ## Network
 bind
@@ -155,6 +153,7 @@ qemu-guest-agent
 # Fonts
 gnu-free-fonts
 noto-fonts-emoji
+ttf-jetbrains-mono-nerd
 
 # Compilacion
 calamares-dev-v3
