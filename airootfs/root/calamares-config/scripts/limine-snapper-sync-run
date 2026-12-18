@@ -1,0 +1,45 @@
+#!/bin/bash
+# SourceCore Arch - Sincroniza los snapshots de snapper con limine.conf
+# Se ejecuta DESPUÉS de postcfg (que crea la config de snapper y el
+# "Initial system snapshot"). Nunca hace fallar la instalación:
+# si no funciona en el chroot, el servicio lo hará en el primer arranque.
+
+set -uo pipefail
+
+[[ -f /etc/default/limine ]] || { echo "Limine no seleccionado. Omitiendo."; exit 0; }
+[[ "$(stat -f -c %T /)" == "btrfs" ]] || { echo "Raíz no Btrfs. Omitiendo."; exit 0; }
+pacman -Qq limine-snapper-sync >/dev/null 2>&1 || { echo "limine-snapper-sync no instalado. Omitiendo."; exit 0; }
+
+if ! command -v inotifywait >/dev/null 2>&1; then
+    echo "AVISO: inotify-tools no está instalado; el watcher no detectará snapshots nuevos."
+fi
+
+# Fijar la ESP explícitamente (el usuario la monta en /boot/efi).
+CONF=/etc/limine-snapper-sync.conf
+if [[ -f /boot/efi/limine.conf ]] && ! grep -q '^ESP_PATH=' /etc/default/limine 2>/dev/null; then
+    if [[ -f "$CONF" ]] && grep -q '^ESP_PATH=' "$CONF"; then
+        sed -i 's|^ESP_PATH=.*|ESP_PATH="/boot/efi"|' "$CONF"
+    else
+        echo 'ESP_PATH="/boot/efi"' >> "$CONF"
+    fi
+    echo "ESP_PATH=/boot/efi fijado en $CONF"
+fi
+
+if ! snapper --no-dbus -c root list >/dev/null 2>&1; then
+    echo "AVISO: no existe la config 'root' de snapper. Omitiendo sincronización."
+    exit 0
+fi
+
+echo "Sincronizando snapshots con Limine..."
+if timeout 120 limine-snapper-sync; then
+    echo "limine-snapper-sync terminó correctamente."
+else
+    echo "AVISO: limine-snapper-sync falló en el chroot (código $?); se reintentará en el arranque."
+fi
+
+if grep -qi 'snapshot' /boot/efi/limine.conf 2>/dev/null; then
+    echo "Entradas de snapshot presentes en limine.conf."
+else
+    echo "AVISO: aún no hay entradas de snapshot en limine.conf."
+fi
+exit 0
