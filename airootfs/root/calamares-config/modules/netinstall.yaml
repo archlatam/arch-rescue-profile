@@ -50,7 +50,6 @@
       selected: true
       packages:
         - libwnck3
-        - xf86-input-libinput
         - xorg-xdpyinfo
         - xorg-server
         - xorg-xinit
@@ -238,6 +237,7 @@
     - plasma-workspace
     - powerdevil
     - qt6-wayland
+    - qt6-multimedia-ffmpeg
     - plasma-login-manager
     - spectacle
     - tesseract-data-eng
