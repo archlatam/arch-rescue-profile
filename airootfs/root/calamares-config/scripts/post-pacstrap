@@ -12,6 +12,7 @@ install -m644 /etc/environment /etc/motd "$ROOT/etc/"
 install -m755 /usr/local/bin/{calamares-dracut-nvidia.sh,calamares-ensure-swap.sh,xdg-open} "$ROOT/usr/local/bin/"
 install -m644 /etc/calamares/scripts/build-initramfs "$ROOT/etc/calamares/scripts/"
 install -m755 /etc/calamares/scripts/limine-update "$ROOT/etc/calamares/scripts/"
+install -m755 /etc/calamares/scripts/limine-snapper-sync-run "$ROOT/etc/calamares/scripts/"
 
 # Icono CoreOS nuevo (sustituye al viejo paquete core-icons).
 install -Dm644 /usr/share/pixmaps/corelinux.svg "$ROOT/usr/share/pixmaps/corelinux.svg"
