@@ -14,13 +14,16 @@ size_mb=$(awk '/MemTotal/ { n=int($2/1024); if (n<512) n=512; if (n>8192) n=8192
 root_fstype=$(findmnt -no FSTYPE / 2>/dev/null || true)
 
 if [[ "$root_fstype" == "btrfs" ]]; then
-    # En btrfs el swapfile debe vivir en un subvolumen fuera de los snapshots.
-    mkdir -p /swap
+    # Un swapfile activo impide crear snapshots del subvolumen que lo contiene
+    # (snapper falla con "Creating snapshot failed"). Por eso /swap debe ser un
+    # subvolumen propio: los snapshots de @ no lo incluyen.
+    if ! btrfs subvolume show /swap >/dev/null 2>&1; then
+        rmdir /swap 2>/dev/null || true
+        btrfs subvolume create /swap >/dev/null
+    fi
     swapfile=/swap/swapfile
-    : > "$swapfile"
-    chattr +C +m "$swapfile" 2>/dev/null || true
-    btrfs property set "$swapfile" compression none 2>/dev/null || true
-    fallocate -l "${size_mb}M" "$swapfile"
+    # mkswapfile crea el archivo sin CoW ni compresión y ya lo formatea como swap.
+    btrfs filesystem mkswapfile --size "${size_mb}m" "$swapfile" >/dev/null
     fstab_line="$swapfile none swap defaults,noatime 0 0"
 else
     swapfile=/swapfile
